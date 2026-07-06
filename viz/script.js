@@ -1,14 +1,12 @@
 async function load() {
-  // Load main data and grouping info, then merge groups into items
+  // Load main data and group by debunk_text (ignore existing group ids)
   const dataUrl = '../data/stripped_final_data.json';
-  const groupUrl = '../analyzed_grouped.json';
   try {
-    const [respData, respGroups] = await Promise.all([fetch(dataUrl), fetch(groupUrl)]);
-    const dataJson = await respData.json();
-    const groupsJson = await respGroups.json();
+    const resp = await fetch(dataUrl);
+    const dataJson = await resp.json();
 
     const keys = Object.keys(dataJson).sort((a,b)=>Number(a)-Number(b));
-    const items = keys.map(k=>({id:k, ...dataJson[k], group: (groupsJson[k] && groupsJson[k].group) ? groupsJson[k].group : null }));
+    const items = keys.map(k=>({id:k, ...dataJson[k]}));
 
     window._items = items;
     render(items);
@@ -17,10 +15,15 @@ async function load() {
   }
 }
 
+function shortText(t, n=120){
+  if(!t) return '';
+  return (t.length > n) ? t.slice(0, n) + '...' : t;
+}
+
 function makeCard(item){
   const tpl = document.getElementById('card-template');
   const node = tpl.content.cloneNode(true);
-  node.querySelector('.id').textContent = 'Post #' + item.id + (item.group ? ' (group ' + item.group + ')' : '');
+  node.querySelector('.id').textContent = 'Post #' + item.id;
 
   // show image if exists
   const img = node.querySelector('.thumb');
@@ -53,23 +56,24 @@ function render(list){
   const container = document.getElementById('list');
   container.innerHTML = '';
 
-  // Group items by 'group' attribute; items with null group go into 'ungrouped'
+  // Group items by debunk_text; empty/null debunk_text go into 'No debunk_text'
   const groups = {};
   for(const it of list){
-    const g = (it.group === null || it.group === undefined) ? 'ungrouped' : String(it.group);
+    const raw = (it.debunk_text === null || it.debunk_text === undefined || it.debunk_text === '') ? '<<NO_DEBUNK_TEXT>>' : it.debunk_text;
+    const g = raw;
     if(!groups[g]) groups[g] = [];
     groups[g].push(it);
   }
 
-  // sort group keys numerically when possible, keep 'ungrouped' last
-  const groupKeys = Object.keys(groups).filter(k=>k!=='ungrouped').sort((a,b)=>Number(a)-Number(b));
-  if(groups['ungrouped']) groupKeys.push('ungrouped');
+  // sort groups by size (largest first)
+  const groupKeys = Object.keys(groups).sort((a,b)=> groups[b].length - groups[a].length);
 
   for(const gk of groupKeys){
     const section = document.createElement('div');
     section.className = 'group-section';
     const header = document.createElement('h2');
-    header.textContent = (gk === 'ungrouped') ? 'Ungrouped' : 'Group ' + gk;
+    const label = (gk === '<<NO_DEBUNK_TEXT>>') ? 'No debunk_text' : shortText(gk, 180);
+    header.textContent = label + ' (' + groups[gk].length + ')';
     section.appendChild(header);
 
     const row = document.createElement('div');
