@@ -1,12 +1,25 @@
 async function load() {
-  // Load main data and group by debunk_text (ignore existing group ids)
-  const dataUrl = '../data/stripped_final_data.json';
+  // Load only analyzed_grouped.json and use it as the single data source
+  const srcUrl = '../analyzed_grouped.json';
   try {
-    const resp = await fetch(dataUrl);
+    const resp = await fetch(srcUrl);
     const dataJson = await resp.json();
 
     const keys = Object.keys(dataJson).sort((a,b)=>Number(a)-Number(b));
-    const items = keys.map(k=>({id:k, ...dataJson[k]}));
+    const items = keys.map(k=>{
+      const entry = dataJson[k];
+      // pick common fields and preserve group id and original ID from this file
+      return {
+        id: k,
+        original_id: (entry.ID !== undefined) ? entry.ID : (entry.id !== undefined ? entry.id : null),
+        url: entry.url ?? null,
+        debunk_text: entry.debunk_text ?? null,
+        post_text: entry.post_text ?? null,
+        image_ocr: entry.image_ocr ?? null,
+        image_description: entry.image_description ?? null,
+        group: entry.group ?? null
+      };
+    });
 
     window._items = items;
     render(items);
@@ -23,11 +36,14 @@ function shortText(t, n=120){
 function makeCard(item){
   const tpl = document.getElementById('card-template');
   const node = tpl.content.cloneNode(true);
-  node.querySelector('.id').textContent = 'Post #' + item.id;
+  // include group in card title if available
+  node.querySelector('.id').textContent = 'Post #' + item.id + (item.group ? ' (group ' + item.group + ')' : '');
 
   // show image if exists
   const img = node.querySelector('.thumb');
-  const filename = '../images/post_' + item.id + '_img.jpg';
+  // prefer original_id from analyzed_grouped.json when assigning image filename
+  const imgId = (item.original_id !== null && item.original_id !== undefined && item.original_id !== '') ? item.original_id : item.id;
+  const filename = '../images/post_' + imgId + '_img.jpg';
   img.src = filename;
   img.onerror = () => { img.style.display = 'none'; };
 
@@ -73,7 +89,19 @@ function render(list){
     section.className = 'group-section';
     const header = document.createElement('h2');
     const label = (gk === '<<NO_DEBUNK_TEXT>>') ? 'No debunk_text' : shortText(gk, 180);
-    header.textContent = label + ' (' + groups[gk].length + ')';
+
+    // determine unique group ids inside this debunk_text cluster
+    const groupIds = Array.from(new Set(groups[gk].map(it=>it.group).filter(g=>g!==null && g!==undefined)));
+    let groupInfo = '';
+    if(groupIds.length === 1){
+      groupInfo = ' — group ' + groupIds[0];
+    } else if(groupIds.length > 1){
+      groupInfo = ' — groups: ' + groupIds.join(',');
+    } else {
+      groupInfo = '';
+    }
+
+    header.textContent = label + ' (' + groups[gk].length + ')' + groupInfo;
     section.appendChild(header);
 
     const row = document.createElement('div');
