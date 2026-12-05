@@ -1,0 +1,48 @@
+2026/11/17-10:39:43.271 5194 Reusing MANIFEST c:\Users\adria\school_work\Thesis2\agents\chrome_profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/11/17-10:39:43.276 5194 Recovering log #17
+2026/11/17-10:39:43.282 5194 Reusing old log c:\Users\adria\school_work\Thesis2\agents\chrome_profile\Default\Local Storage\leveldb/000017.log 
+2026/11/17-10:49:36.914 3aec Level-0 table #21: started
+2026/11/17-10:49:36.918 3aec Level-0 table #21: 50832 bytes OK
+2026/11/17-10:49:36.919 3aec Delete type=0 #17
+2026/11/17-10:50:36.913 3aec Level-0 table #23: started
+2026/11/17-10:50:36.917 3aec Level-0 table #23: 49498 bytes OK
+2026/11/17-10:50:36.918 3aec Delete type=0 #20
+2026/11/17-10:57:20.618 3aec Level-0 table #25: started
+2026/11/17-10:57:20.622 3aec Level-0 table #25: 39176 bytes OK
+2026/11/17-10:57:20.623 3aec Delete type=0 #22
+2026/11/17-10:57:20.623 3aec Compacting 4@0 + 1@1 files
+2026/11/17-10:57:20.626 3aec Generated table #26@0: 4 keys, 20628 bytes
+2026/11/17-10:57:20.626 3aec Compacted 4@0 + 1@1 files => 20628 bytes
+2026/11/17-10:57:20.626 3aec compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/17-10:57:20.628 3aec Delete type=2 #16
+2026/11/17-10:57:20.628 3aec Delete type=2 #18
+2026/11/17-10:57:20.628 3aec Delete type=2 #21
+2026/11/17-10:57:20.628 3aec Delete type=2 #23
+2026/11/17-10:57:20.628 3aec Delete type=2 #25
+2026/11/17-10:57:29.463 3aec Level-0 table #28: started
+2026/11/17-10:57:29.465 3aec Level-0 table #28: 52830 bytes OK
+2026/11/17-10:57:29.466 3aec Delete type=0 #24
+2026/11/17-10:58:59.765 3aec Level-0 table #30: started
+2026/11/17-10:58:59.769 3aec Level-0 table #30: 59567 bytes OK
+2026/11/17-10:58:59.770 3aec Delete type=0 #27
+2026/11/17-11:52:22.234 3aec Level-0 table #32: started
+2026/11/17-11:52:22.241 3aec Level-0 table #32: 54614 bytes OK
+2026/11/17-11:52:22.242 3aec Delete type=0 #29
+2026/11/17-11:52:44.872 3aec Level-0 table #34: started
+2026/11/17-11:52:44.876 3aec Level-0 table #34: 45357 bytes OK
+2026/11/17-11:52:44.877 3aec Delete type=0 #31
+2026/11/17-11:52:44.877 3aec Compacting 4@0 + 1@1 files
+2026/11/17-11:52:44.880 3aec Generated table #35@0: 4 keys, 45385 bytes
+2026/11/17-11:52:44.880 3aec Compacted 4@0 + 1@1 files => 45385 bytes
+2026/11/17-11:52:44.881 3aec compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/17-11:52:44.881 3aec Delete type=2 #26
+2026/11/17-11:52:44.881 3aec Delete type=2 #28
+2026/11/17-11:52:44.881 3aec Delete type=2 #30
+2026/11/17-11:52:44.881 3aec Delete type=2 #32
+2026/11/17-11:52:44.881 3aec Delete type=2 #34
+2026/11/17-11:52:59.613 3aec Level-0 table #37: started
+2026/11/17-11:52:59.617 3aec Level-0 table #37: 63078 bytes OK
+2026/11/17-11:52:59.618 3aec Delete type=0 #33
+2026/11/17-11:54:45.063 3aec Level-0 table #39: started
+2026/11/17-11:54:45.068 3aec Level-0 table #39: 44065 bytes OK
+2026/11/17-11:54:45.070 3aec Delete type=0 #36

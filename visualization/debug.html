@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <title>Debug</title>
+</head>
+<body>
+  <h1>Debug Console</h1>
+  <pre id="output"></pre>
+  <script>
+    async function test() {
+      const srcUrl = '../analyzed_grouped.json';
+      try {
+        const resp = await fetch(srcUrl);
+        const dataJson = await resp.json();
+        const keys = Object.keys(dataJson).sort((a,b)=>Number(a)-Number(b)).slice(0, 3);
+        const items = keys.map(k=>{
+          const entry = dataJson[k];
+          return {
+            id: k,
+            image_id: entry.image_id ?? null,
+            group: entry.final_group ?? null
+          };
+        });
+        document.getElementById('output').textContent = JSON.stringify(items, null, 2);
+      } catch(e) {
+        document.getElementById('output').textContent = 'Error: ' + e;
+      }
+    }
+    test();
+  </script>
+</body>
+</html>

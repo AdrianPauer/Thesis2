@@ -1,0 +1,11 @@
+# Folders (end with a slash)
+results/
+chroma_db/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Files & extensions
+*.jsonl
+*.csv
+.env

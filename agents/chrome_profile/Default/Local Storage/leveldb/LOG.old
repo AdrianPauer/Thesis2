@@ -1,0 +1,32 @@
+2026/11/16-22:13:12.123 846c Creating DB c:\Users\adria\school_work\Thesis2\agents\chrome_profile\Default\Local Storage\leveldb since it was missing.
+2026/11/16-22:13:12.137 846c Reusing MANIFEST c:\Users\adria\school_work\Thesis2\agents\chrome_profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/11/16-22:39:03.256 18f4 Level-0 table #5: started
+2026/11/16-22:39:03.265 18f4 Level-0 table #5: 52159 bytes OK
+2026/11/16-22:39:03.269 18f4 Delete type=0 #3
+2026/11/16-22:39:09.421 18f4 Level-0 table #7: started
+2026/11/16-22:39:09.436 18f4 Level-0 table #7: 42760 bytes OK
+2026/11/16-22:39:09.437 18f4 Delete type=0 #4
+2026/11/16-22:40:08.551 18f4 Level-0 table #9: started
+2026/11/16-22:40:08.562 18f4 Level-0 table #9: 51806 bytes OK
+2026/11/16-22:40:08.566 18f4 Delete type=0 #6
+2026/11/16-22:40:14.544 18f4 Level-0 table #11: started
+2026/11/16-22:40:14.556 18f4 Level-0 table #11: 42572 bytes OK
+2026/11/16-22:40:14.560 18f4 Delete type=0 #8
+2026/11/16-22:56:54.589 18f4 Level-0 table #13: started
+2026/11/16-22:56:54.603 18f4 Level-0 table #13: 47233 bytes OK
+2026/11/16-22:56:54.605 18f4 Delete type=0 #10
+2026/11/16-22:57:57.883 18f4 Level-0 table #15: started
+2026/11/16-22:57:57.893 18f4 Level-0 table #15: 57645 bytes OK
+2026/11/16-22:57:57.895 18f4 Delete type=0 #12
+2026/11/16-22:57:57.896 18f4 Compacting 4@0 + 1@1 files
+2026/11/16-22:57:57.903 18f4 Generated table #16@0: 3 keys, 57273 bytes
+2026/11/16-22:57:57.903 18f4 Compacted 4@0 + 1@1 files => 57273 bytes
+2026/11/16-22:57:57.904 18f4 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/11/16-22:57:57.905 18f4 Delete type=2 #7
+2026/11/16-22:57:57.905 18f4 Delete type=2 #9
+2026/11/16-22:57:57.905 18f4 Delete type=2 #11
+2026/11/16-22:57:57.905 18f4 Delete type=2 #13
+2026/11/16-22:57:57.905 18f4 Delete type=2 #15
+2026/11/16-22:58:42.129 18f4 Level-0 table #18: started
+2026/11/16-22:58:42.134 18f4 Level-0 table #18: 73015 bytes OK
+2026/11/16-22:58:42.135 18f4 Delete type=0 #14

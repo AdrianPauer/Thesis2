@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stripped Data Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Stripped Data Viewer</h1>
+    <input id="search" placeholder="Search post text or debunk..." />
+  </header>
+  <main id="list"></main>
+  <template id="card-template">
+    <article class="card">
+      <div class="left">
+        <img class="thumb" alt="post image" />
+      </div>
+      <div class="right">
+        <h3 class="id"></h3>
+        <p class="post_text"></p>
+        <p class="debunk_text"></p>
+        <p class="image_meta"></p>
+      </div>
+    </article>
+  </template>
+  <script src="script.js"></script>
+</body>
+</html>

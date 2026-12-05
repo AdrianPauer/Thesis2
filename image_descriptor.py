@@ -1,11 +1,8 @@
-# grouping the images
-import os
 import json
 import matplotlib.pyplot as plt
 
 from PIL import Image
 import imagehash
-
 import base64
 from openai import OpenAI
 
@@ -42,7 +39,6 @@ def encode_image(path):
     with open(path, "rb") as f:
         image_base64 = base64.b64encode(f.read()).decode("utf-8")
     return image_base64
-
 
 def describe_image(image):
     # describe images using gpt5.4 and qwen
@@ -98,6 +94,7 @@ def describe_image(image):
         )
         description.append((model, completion.choices[0].message.content))
 
+        # log the ouptut of the model also in log file
         with open('image_description/log_file.txt', 'a', encoding="utf-8") as f:
             print(100 * '-', file=f)
             print(image,file=f)
@@ -108,80 +105,87 @@ def describe_image(image):
 
     return description
 
-# hashes = {}
-# groups= {}
-#
-# # find unique images for repeated posts
-# for file in os.listdir('images'):
-#     path = 'images/'+file
-#     h = get_hash(path)
-#
-#     found = False
-#     for existing_path, existing_hash in hashes.items():
-#         if abs(h - existing_hash) <= 5:
-#             groups[existing_path].add(file)
-#             found = True
-#             break
-#
-#     if not found:
-#         hashes[file] = h
-#         groups[file] = {file}
-#
-# # unique images for description
-# images_to_describe = list(groups.keys())
-#
-# image_descriptions = load_data('image_description/qwen_gpt_images_descriptions')
-# processed_images = [int(id) for id in list(image_descriptions.keys())]
-#
-# # get and store descriptions
-# for i,image in enumerate(images_to_describe):
-#     post = int(image.split('_')[1])
-#     if post in processed_images:
-#         print('skipping ', post )
-#         continue
-#     image_descriptions[post] = dict()
-#     print(i,' processing: ',image, post)
-#     description = describe_image('images/' + image)
-#
-#     for identical_image in groups[image]:
-#         identical_post = identical_image.split('_')[1]
-#         image_descriptions[identical_post] = dict()
-#         for model, desc in description:
-#             image_descriptions[identical_post][model] = desc
-#     store_data(image_descriptions, 'image_description/image_descriptions')
-#
-#
+# create groups of identical images using the image hash
+hashes = {}
+groups= {}
+
+for file in os.listdir('images'):
+    path = 'images/'+file
+    h = get_hash(path)
+
+    found = False
+    for existing_path, existing_hash in hashes.items():
+        if abs(h - existing_hash) <= 5:
+            groups[existing_path].add(file)
+            found = True
+            break
+    if not found:
+        hashes[file] = h
+        groups[file] = {file}
+
+# unique images for description
+images_to_describe = list(groups.keys())
+
+# load the produced descriptions so far
+image_descriptions = load_data('image_description/qwen_gpt_images_descriptions')
+processed_images = [int(id) for id in list(image_descriptions.keys())]
+
+# get and store descriptions from LLMs
+for i,image in enumerate(images_to_describe):
+
+    post = int(image.split('_')[1])
+    if post in processed_images:
+        print('skipping ', post )
+        continue
+
+    image_descriptions[post] = dict()
+    print(i,' processing: ',image, post)
+    description = describe_image('images/' + image)
+
+    for identical_image in groups[image]:
+        identical_post = identical_image.split('_')[1]
+        image_descriptions[identical_post] = dict()
+        for model, desc in description:
+            image_descriptions[identical_post][model] = desc
+    #store_data(image_descriptions, 'image_description/qwen_gpt_images_descriptions')
 
 # sort and store
 # image_descriptions = {int(key): value for key, value in image_descriptions.items()}
 # sorted_data = dict(sorted(image_descriptions.items()))
-# store_data(sorted_data, 'image_description/image_descriptions_sorted')
+#store_data(sorted_data, 'image_description/image_descriptions_sorted')
 
+# produce final descriptions ocr from gpt and description from qwen
+processed_data = dict()
+for key,value in image_descriptions.items():
+    # get individidual outputs from models
+    gpt_desc = value["openai/gpt-5.4"]
+    qwen_desc = value["qwen/qwen3-vl-32b-instruct"]
+    processed_data[key] = dict()
+    processed_data[key]['image_ocr'] = json.loads(gpt_desc)['text']
 
-# processed_data = dict()
-# for key,value in image_descriptions.items():
-#     gpt_desc = value["openai/gpt-5.4"]
-#     qwen_desc = value["qwen/qwen3-vl-32b-instruct"]
-#     processed_data[key] = dict()
-#     processed_data[key]['image_ocr'] = json.loads(gpt_desc)['text']
-#     try :
-#         processed_data[key]['image_description'] = json.loads(qwen_desc)['description']
-#     except:
-#         print(key)
-#         processed_data[key]['image_description'] = json.loads(gpt_desc)['description']
-# store_data(processed_data, 'image_description/descriptions')
+    # for some data qwen ended up with error -> take description from gpt
+    try :
+        processed_data[key]['image_description'] = json.loads(qwen_desc)['description']
+    except:
+        processed_data[key]['image_description'] = json.loads(gpt_desc)['description']
 
-# appending descriptions from qwen and gpt to final data
+#store_data(processed_data, 'image_description/descriptions')
+
+# # appending descriptions from qwen and gpt to final data
 # descriptions = load_data('image_description/descriptions')
 # whole_data = load_data('data/final_data')
 # images = list(descriptions.keys())
 #
-#
 # for key in whole_data.keys():
+#     # add id to match the image ids
+#     whole_data[key]['ID'] = key
 #     whole_data[key].pop('ocr')
+#
+#     # do some useful processing of the data
 #     if whole_data[key]['post_text'] == "post link not processed":
 #         whole_data[key]['post_text'] = None
 #
+#     # add descriptions to the whole data
 #     if key in images:
 #         whole_data[key]["image_ocr"] = descriptions[key]['image_ocr']
 #         whole_data[key]["image_description"] = descriptions[key]['image_description']
@@ -189,12 +193,5 @@ def describe_image(image):
 #         whole_data[key]["image_ocr"] = None
 #         whole_data[key]["image_description"] = None
 #
+# # store back processed data
 # store_data(whole_data, 'data/final_data')
-
-# extracting only important parts from final data
-whole_data = load_data('data/final_data')
-for key in whole_data.keys():
-    whole_data[key]['ID'] = key
-    # for to_delete in ["archive_url", "post_url", "img_src"]:
-    #     whole_data[key].pop(to_delete,None)
-store_data(whole_data, 'data/final_data')

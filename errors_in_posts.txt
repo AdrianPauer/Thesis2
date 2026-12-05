@@ -1,0 +1,30 @@
+problems:
+    785 - image ocr does not make any sense
+    1193 - same as other but without whole post text
+    1195
+
+    group 441 - image -> wrong ocr
+          444 - video
+** posts with only post text : Svatá pravda, ať se to někomu líbí, nebo ne. **
+** rovnaky post text and debunk text **
+** rovnaky post texty (až na url) : 415,1129 | 1196,1197
+** group 444, 417: no image
+1311, 905,909,653,602 - nothing related to debunk text
+group 532 - post text only url
+group 412 - identical post texts
+ids 933,944 - identical posts (pnly .. ! ... at the end of post texts)
+ids 375, 953, 954 - identical post texts
+group 423 - nothing related to debunk
+id 929 - nothing related to debunk
+done id 7,8,9,15,297,48,117,151,168,254,260,321,387,392,470,477,641,967,1137 - nothing related to debunk
+groups 498,574
+165,219,496,519,529,534,535,537,541,1301 - diffrent languagr of debunk and post text
+id 402 - weird language of the post text
+
+information posts from :
+2) iDnes - politcs
+3)
+4) Aktualne.cz
+
+
+iDnes, reflex, čt24
