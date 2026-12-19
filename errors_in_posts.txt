@@ -20,11 +20,3 @@ done id 7,8,9,15,297,48,117,151,168,254,260,321,387,392,470,477,641,967,1137 - n
 groups 498,574
 165,219,496,519,529,534,535,537,541,1301 - diffrent languagr of debunk and post text
 id 402 - weird language of the post text
-
-information posts from :
-2) iDnes - politcs
-3)
-4) Aktualne.cz
-
-
-iDnes, reflex, čt24

@@ -295,70 +295,6 @@ def build_agent(model_id: str, temperature: float = 0.2) -> CodeAgent:
     return CodeAgent(tools=[search_debunk_db], model=model, max_steps=10)
 
 
-def full_retrieval_report(
-    query_data: dict[str, Any],
-    post_to_debunk: dict[int, dict[str, Any]],
-    retrieval_results: dict[int, list[dict[str, Any]]],
-    k: int = 5,
-    label: str = "Evaluation",
-) -> pd.DataFrame:
-    records = []
-    for idx, candidates in retrieval_results.items():
-        true_id = post_to_debunk[idx]["id"]
-        group_id = query_data[str(idx)].get("final_group", "unknown")
-        ranked_ids = [c["id"] for c in candidates[:k]]
-        scores = [float(c.get("similarity_score", 0.0)) for c in candidates[:k]]
-
-        top_score = scores[0] if scores else 0.0
-        margin = (scores[0] - scores[1]) if len(scores) > 1 else top_score
-
-        if true_id is not None:
-            has_debunk = True
-            if true_id in ranked_ids:
-                rank = ranked_ids.index(true_id) + 1
-                rr = 1.0 / rank
-                ndcg = 1.0 / np.log2(rank + 1)
-                hit_1 = int(rank == 1)
-                hit_k = 1
-            else:
-                rank, rr, ndcg, hit_1, hit_k = np.nan, 0.0, 0.0, 0, 0
-        else:
-            has_debunk = False
-            rank, rr, ndcg, hit_1, hit_k = np.nan, np.nan, np.nan, np.nan, np.nan
-
-        records.append(
-            {
-                "group": group_id,
-                "has_debunk": has_debunk,
-                "hit_1": hit_1,
-                f"hit_{k}": hit_k,
-                "rr": rr,
-                "ndcg": ndcg,
-                "rank": rank,
-                "top_score": top_score,
-                "score_margin": margin,
-                "top1_is_correct": int(has_debunk and hit_1 == 1),
-            }
-        )
-
-    res = pd.DataFrame(records)
-    pos = res[res["has_debunk"]]
-    grp = pos.groupby("group")[["hit_1", f"hit_{k}", "rr", "ndcg"]].mean()
-
-    summary = {
-        "Recall@1 (Micro)": f"{pos['hit_1'].mean():.4f}",
-        f"Recall@{k} (Micro)": f"{pos[f'hit_{k}'].mean():.4f}",
-        f"MRR@{k} (Micro)": f"{pos['rr'].mean():.4f}",
-        f"nDCG@{k} (Micro)": f"{pos['ndcg'].mean():.4f}",
-        "Recall@1 (Macro-Group)": f"{grp['hit_1'].mean():.4f}",
-        f"MRR@{k} (Macro-Group)": f"{grp['rr'].mean():.4f}",
-        "Top-1 PR-AUC (Score Separation)": f"{average_precision_score(res['top1_is_correct'], res['top_score']):.4f}",
-        "Top-1 ROC-AUC (Score Separation)": f"{roc_auc_score(res['top1_is_correct'], res['top_score']):.4f}",
-        "Median Rank (When Found)": f"{pos['rank'].median():.1f}",
-    }
-    return pd.Series(summary, name=label).to_frame()
-
-
 # ==============================================================================
 # 5. SINGLE-MODEL EVALUATION RUNNER
 # ==============================================================================
@@ -436,8 +372,6 @@ def evaluate_single_run(
                 print(f"run {run_idx} [{args.model_id or 'retrieval'} | {index + 1}/{total}] Done (true={gold_entry['id']}, pred={pred.get('DEBUNK_ID')})")
 
     ORACLE_GOLD = None
-
-
 
 # ==============================================================================
 # 6. MAIN CLI RUNNER (LOOPS ACROSS MODELS)

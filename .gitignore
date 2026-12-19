@@ -4,8 +4,12 @@ chroma_db/
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+user_data/
+chrome_profile/
+other_staff/
 
 # Files & extensions
 *.jsonl
 *.csv
 .env
+errors_in_posts.txt
