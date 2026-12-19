@@ -262,5 +262,3 @@ for run_id in range(3):
             traj_data = {}
         traj_data[index] = full_steps
         save_data(traj_data, f'results/trajectories_{MODEL_ID}_run{run_id}')
-
-# meta-centrum password : B3x4css6sjb3x4css6sj 

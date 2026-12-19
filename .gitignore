@@ -14,3 +14,4 @@ other_staff/
 *.csv
 .env
 errors_in_posts.txt
+passwords.txt
