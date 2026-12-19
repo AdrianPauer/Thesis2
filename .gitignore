@@ -7,6 +7,7 @@ __pycache__/
 user_data/
 chrome_profile/
 other_staff/
+.idea
 
 # Files & extensions
 *.jsonl
