@@ -1,8 +1,0 @@
-Popisky:
-1) QWEN model
-
-177,658 - from qwen only description
-758,757 - error
-820,882,886 - exce
-
-2) GPT 5.4 - all images described without complication
