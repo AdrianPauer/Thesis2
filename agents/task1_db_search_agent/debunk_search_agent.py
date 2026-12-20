@@ -1,5 +1,5 @@
 # e-infra API token
-INFRA_API_KEY = 'sk-e9ab998f04c3407ab0f5a7dda0b84cfd'
+INFRA_API_KEY = ''
 INFRA_BASE_URL = "https://llm.ai.e-infra.cz/v1/"          
 MODEL_ID = "glm-5.3"
 #MODEL_ID = "kimi-k3"

@@ -19,7 +19,7 @@ from smolagents import CodeAgent, OpenAIModel, tool
 # ==============================================================================
 # 1. CONFIGURATION & PROMPTS
 # ==============================================================================
-INFRA_API_KEY = "sk-e9ab998f04c3407ab0f5a7dda0b84cfd"
+INFRA_API_KEY = ""
 INFRA_BASE_URL = "https://llm.ai.e-infra.cz/v1/"
 
 # Map shorthand names to e-INFRA CZ model IDs (you can also pass full model IDs directly via --models)

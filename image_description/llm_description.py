@@ -1,8 +1,8 @@
 import base64
 from openai import OpenAI
 # in this script we try more models and pick best 2 (visually) for images description
-open_reuters_api_key = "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"
-open_ai_api_key = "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"
+open_reuters_api_key = ""
+open_ai_api_key = ""
 
 client = OpenAI(
   base_url="https://openrouter.ai/api/v1",
